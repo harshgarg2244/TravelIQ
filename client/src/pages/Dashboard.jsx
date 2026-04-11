@@ -1,44 +1,29 @@
-import { useEffect, useState } from "react";
-import { getWeather } from "../services/weatherApi";
+import { useContext } from "react";
+import { TravelContext } from "../context/TravelContext";
+import MapView from "../components/MapView";
 
 function Dashboard() {
-  const [weather, setWeather] = useState(null);
-
-  useEffect(() => {
-    fetchWeather();
-  }, []);
-
-  const fetchWeather = async () => {
-    const data = await getWeather("Rishikesh");
-    setWeather(data);
-  };
+  const { city, setCity } = useContext(TravelContext);
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
-      <div className="bg-white p-6 rounded-xl shadow-md w-[350px] text-center">
-        <h1 className="text-2xl font-bold mb-4">Live Weather</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
 
-        {weather ? (
-          <div>
-            <h2 className="text-xl font-semibold">
-              {weather.name}
-            </h2>
+      <h1 className="text-3xl font-bold mb-4">TravelIQ Dashboard</h1>
 
-            <p className="text-4xl font-bold">
-              {weather.main.temp}°C
-            </p>
+      {/* 🌍 City Selector */}
+      <select
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+        className="mb-4 p-2 rounded border"
+      >
+        <option value="Rishikesh">Rishikesh</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Manali">Manali</option>
+      </select>
 
-            <p className="capitalize">
-              {weather.weather[0].description}
-            </p>
-
-            <p className="mt-2">
-              Wind: {weather.wind.speed} m/s
-            </p>
-          </div>
-        ) : (
-          <p>Loading...</p>
-        )}
+      {/* 🗺 Map */}
+      <div className="w-[400px]">
+        <MapView />
       </div>
     </div>
   );
